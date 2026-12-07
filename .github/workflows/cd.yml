@@ -344,6 +344,7 @@ jobs:
             sudo docker run -d \
               --name ${CONTAINER_NAME} \
               --restart always \
+              --log-driver json-file --log-opt max-size=10m --log-opt max-file=3 \
               --network HushNetwork \
               -e GRPC_SERVER_URL=${GRPC_URL} \
               -p 127.0.0.1:3001:3000 \
